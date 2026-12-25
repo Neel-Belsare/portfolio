@@ -2,7 +2,7 @@
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const nextConfig = {
-  output: 'export',
+  ...(process.env.NEXT_OUTPUT === 'export' ? { output: 'export' } : {}),
   trailingSlash: true,
   reactStrictMode: true,
   images: {
